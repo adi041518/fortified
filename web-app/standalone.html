@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortified | Highway Freight Matching</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .header {
+            background: linear-gradient(to right, #4f46e5, #7c3aed);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .left-panel {
+            padding-right: 20px;
+            border-right: 2px solid #e5e7eb;
+        }
+
+        .right-panel {
+            padding-left: 20px;
+        }
+
+        .feature-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .api-info {
+            background: #f1f5f9;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .api-info h3 {
+            color: #1e293b;
+            margin-bottom: 15px;
+        }
+
+        .endpoint {
+            background: white;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            border-left: 4px solid #4f46e5;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            margin-top: 30px;
+            padding: 15px;
+            background: #dcfce7;
+            border-radius: 10px;
+            color: #166534;
+        }
+
+        .status-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            flex: 1;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #4338ca;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+            border: 2px solid #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .demo-creds {
+            background: #fef3c7;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+            color: #92400e;
+        }
+
+        .demo-creds h4 {
+            margin-bottom: 10px;
+        }
+
+        .demo-creds p {
+            margin-bottom: 5px;
+            font-family: monospace;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .left-panel, .right-panel {
+                padding: 0;
+                border: none;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚚 Fortified Platform</h1>
+            <p>Highway Freight Matching System</p>
+        </div>
+        
+        <div class="content">
+            <div class="left-panel">
+                <h2 style="color: #1e293b; margin-bottom: 25px;">Features</h2>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3>Secure Authentication</h3>
+                    <p>JWT-based authentication with role management (Shipper, Truck Owner, Broker, Driver, Admin)</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>Load Management</h3>
+                    <p>Post, manage, and track freight loads with real-time matching to available trucks</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Truck Fleet Management</h3>
+                    <p>Register trucks, update locations, manage status, and track fleet operations</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>Real-time Tracking</h3>
+                    <p>GPS-based live tracking of shipments with route optimization</p>
+                </div>
+            </div>
+            
+            <div class="right-panel">
+                <h2 style="color: #1e293b; margin-bottom: 25px;">System Status</h2>
+                
+                <div class="status">
+                    <div class="status-icon">✅</div>
+                    <div>
+                        <strong>Go Backend Server is Running</strong>
+                        <p>API available at: http://localhost:8090</p>
+                    </div>
+                </div>
+                
+                <div class="api-info">
+                    <h3>Available API Endpoints</h3>
+                    <div class="endpoint">POST /api/auth/register</div>
+                    <div class="endpoint">POST /api/auth/login</div>
+                    <div class="endpoint">POST /api/auth/send-otp</div>
+                    <div class="endpoint">POST /api/trucks</div>
+                    <div class="endpoint">POST /api/loads</div>
+                    <div class="endpoint">GET /api/loads/active</div>
+                </div>
+                
+                <div class="demo-creds">
+                    <h4>Demo Credentials</h4>
+                    <p><strong>Shipper:</strong> 9876543210 / password123</p>
+                    <p><strong>Truck Owner:</strong> 9123456789 / password123</p>
+                </div>
+                
+                <div class="buttons">
+                    <a href="http://localhost:8090" class="btn btn-primary" target="_blank">
+                        Test API Endpoints
+                    </a>
+                    <a href="#" class="btn btn-secondary" onclick="alert('Install Node.js to run the React app')">
+                        React Web App (Requires Node.js)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple API test functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Test API connection
+            fetch('http://localhost:8090/api/loads/active')
+                .then(response => response.json())
+                .then(data => {
+                    console.log('API Connection successful:', data);
+                })
+                .catch(error => {
+                    console.log('API Connection failed - make sure Go server is running');
+                });
+        });
+    </script>
+</body>
+</html>
